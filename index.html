@@ -1,0 +1,203 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-e2lQhFMMb6KoBMfkNDH6kVgeuY4+M384y1SCuROV8ko=' 'sha256-aajBb1a8tiWv3oeVyNBb+MDH6adMAF/ssm8qreVkQqA=' 'sha256-BfrwFhuKoqJSoP6JztVZResIN67Qp0E2FmtiYOTUnMY='; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#161617);--card:light-dark(#fff,#202022);--ink:light-dark(#1d1d1f,#f2f2f4);--mute:light-dark(#66666b,#a1a1a8);--acc:light-dark(#0066cc,#58a6ff);--on:light-dark(#fff,#06182e);--soft:light-dark(#f1f1f3,#2b2b2e);--line:light-dark(#dedee3,#38383c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;padding:16px 16px 48px;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.bar,header,main{max-width:560px;margin:0 auto}.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.seg{display:flex;gap:2px;padding:3px;background:light-dark(#e8e8ed,#2b2b2e);border-radius:10px}
+.seg button{margin:0;padding:3px 11px;background:none;color:var(--mute);border-radius:7px;font-size:12.5px;font-weight:500}
+.seg button[aria-pressed=true]{background:light-dark(#fff,#4a4a4f);color:var(--ink);box-shadow:0 1px 3px #0002}
+header{text-align:center;padding:36px 0 24px}.fp{display:block;width:56px;height:70px;margin:0 auto 14px;color:var(--ink)}
+h1{font-size:2rem;line-height:1.2;font-weight:700;letter-spacing:-.022em;margin:0}
+main{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+label{display:block;margin:18px 0 0;font-size:13px;font-weight:600}label>input,label>select{display:block;margin-top:6px;font-size:15px;font-weight:400}
+input,select,button{font:inherit;color:inherit;background:var(--soft);border:1px solid transparent;border-radius:8px;padding:9px 12px;max-width:100%}input,select{width:100%}
+input:hover,select:hover{border-color:var(--line)}
+:focus-visible,.drop:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+button,a.btn{display:inline-block;background:var(--acc);color:var(--on);border:0;cursor:pointer;margin:14px 8px 0 0;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600}
+button.sec{background:none;color:var(--acc);margin-top:4px;padding:4px 0;font-size:13px;font-weight:500}button.main{width:100%;margin-top:28px;padding:13px}
+label.drop{position:relative;margin:0;border:1px dashed light-dark(#c4c4cc,#55555b);border-radius:12px;padding:36px 14px;text-align:center;color:var(--mute);font-size:14px;font-weight:500;cursor:pointer}
+label.drop.small{padding:12px;margin-top:10px;font-weight:400}.drop input{position:absolute;opacity:0;width:1px;height:1px}.drop:hover{border-color:var(--acc);background:var(--soft)}
+.drop img{display:block;margin:0 auto 10px;max-height:170px}img{max-width:100%;border-radius:8px}
+#out:not(:empty),#check:not(:empty),#unlock{margin-top:24px;border-top:1px solid var(--line);padding-top:8px;overflow-wrap:anywhere}
+h3{font-size:15px;margin:24px 0 8px}ul{list-style:none;padding:0;margin:0}li{padding:8px 0;border-bottom:1px solid var(--line)}
+a{color:var(--acc)}p b{color:var(--mute);margin-right:8px;font-weight:500}[hidden]{display:none!important}
+#out:not(:empty),#check:not(:empty){--c:var(--mute);padding:4px 16px;border:1px solid var(--c);border-left-width:6px;border-radius:12px;background:color-mix(in srgb,var(--c) 10%,var(--card))}
+#out:has([data-i=rpub],[data-i=rdec]),#check:has([data-i=cok],[data-i=cmark]){--c:light-dark(#1a7f37,#4cc366)}
+#out:has([data-i=rpriv]){--c:light-dark(#0066cc,#58a6ff)}
+#out:has([data-i=rdmg]),#check:has([data-i=changed],[data-i=cpw],[data-i=chash]){--c:light-dark(#b25e00,#ffaa33)}
+#out:has([data-i=rnone],[data-i=fail],[data-i=badpw]),#check:has([data-i=cno],[data-i=cunk],[data-i=cbad],[data-i=cforged]){--c:light-dark(#c62828,#ff6b65)}
+#out:not(:empty),#check:not(:empty){padding:20px}#out>p,#check>p{margin:6px 0 0}
+#out>p:first-child,#check>p:first-child{margin:0;color:var(--c);font-size:1.75rem;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+#check>p:first-child{font-size:1.4rem}#out>[data-i=badpw]{margin-top:12px;color:light-dark(#c62828,#ff6b65);font-weight:600}
+table{display:block;margin-top:16px;padding:2px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 8px #0000000f}
+tbody{display:table;width:100%;border-collapse:collapse}th,td{padding:12px 0;text-align:left;vertical-align:top;border-top:1px solid var(--line)}tr:first-child>*{border-top:0}
+th{width:32%;padding-right:12px;font-size:13px;font-weight:500;color:var(--mute)}td{overflow-wrap:anywhere;word-break:break-word;font-weight:500}
+#out:has([data-i=rsig]){--c:light-dark(#1a7f37,#4cc366)}#out:has([data-i=rcopy],[data-i=runs]),#check:has([data-i=cuns],[data-i=cold],[data-i=cnokey]){--c:light-dark(#b25e00,#ffaa33)}#out:has([data-i=rbad]){--c:light-dark(#c62828,#ff6b65)}</style>
+<script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}</script>
+<div class="bar"><div class="seg" role="group"><button data-t="light"></button><button data-t="dark"></button><button data-t="system"></button></div><nav class="seg" aria-label="Language"><button data-l="0">Français</button><button data-l="1">한국어</button><button data-l="2">English</button></nav></div>
+<title>Filigrane</title><header><svg class="fp" viewBox="0 0 80 100" aria-hidden="true"><defs><clipPath id="c"><path d="M40 2C63 2 77 21 77 47C77 77 61 98 40 98C19 98 3 77 3 47C3 21 17 2 40 2Z"/></clipPath></defs><g clip-path="url(#c)" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-7 40 50)"><path d="M41.0 42.5L40.0 49.5L38.4 56.5L36.0 62.6" stroke-dasharray="22 4.5 19 4.4 30 3.7 36 3.7 33 3.7 20 4.2 48 3.8 25 4.5"/><path d="M34.1 103.4L34.1 101.4L34.1 99.4L34.1 97.4L34.0 95.4L34.1 93.4L34.2 91.4L34.4 89.4L34.6 87.4L34.9 85.4L35.2 83.4L35.6 81.4L35.9 79.4L36.3 77.4L36.5 75.4L36.7 73.5L36.8 71.5L36.9 69.5L36.8 67.5L36.7 65.5L36.6 63.6L36.4 61.6L36.2 59.6L36.1 57.7L36.0 55.7L36.0 53.7L36.1 51.8L36.2 49.8L36.4 47.9L36.6 45.9L36.9 44.0L36.9 43.6L37.0 43.2L37.1 42.9L37.2 42.5L37.4 42.2L37.6 41.8L37.7 41.5L38.0 41.2L38.2 40.9L38.4 40.6L38.7 40.3L39.0 40.0L39.2 39.8L39.5 39.6L39.9 39.4L40.2 39.2L40.5 39.1L40.8 39.0L41.1 38.9L41.4 38.9L41.8 38.9L42.1 38.9L42.4 38.9L42.7 39.0L43.0 39.1L43.2 39.3L43.5 39.4L43.8 39.6L44.0 39.8L44.2 40.1L44.4 40.3L44.5 40.6L44.7 40.9L44.8 41.3L44.9 41.6L45.0 42.0L45.0 42.3L45.0 42.7L45.0 43.0L45.0 43.4L44.8 45.4L44.6 47.5L44.5 49.5L44.4 51.5L44.4 53.5L44.4 55.5L44.5 57.6L44.5 59.6L44.6 61.6L44.6 63.6L44.5 65.6L44.4 67.6L44.1 69.6L43.7 71.6L43.3 73.6L42.7 75.6L42.1 77.6L41.4 79.6L40.7 81.6L40.0 83.6L39.2 85.6L38.5 87.6L37.8 89.5L37.2 91.5L36.5 93.5L35.9 95.5L35.3 97.4L34.6 99.4L33.9 101.4L33.2 103.4" stroke-dasharray="39 4.2 54 3.7 49 4.0 22 3.8 28 4.7 23 4.4 41 4.1 37 3.7"/><path d="M29.8 103.5L29.8 101.5L29.7 99.5L29.7 97.6L29.8 95.6L29.8 93.6L30.0 91.6L30.2 89.6L30.5 87.7L30.8 85.7L31.2 83.7L31.5 81.7L31.9 79.8L32.2 77.8L32.4 75.8L32.5 73.9L32.6 71.9L32.6 69.9L32.5 68.0L32.4 66.0L32.2 64.1L32.1 62.1L31.9 60.1L31.8 58.2L31.8 56.2L31.8 54.3L31.9 52.3L32.1 50.3L32.3 48.4L32.6 46.4L32.8 44.4L32.9 43.7L33.1 43.0L33.3 42.3L33.5 41.5L33.8 40.8L34.1 40.2L34.5 39.5L34.9 38.9L35.3 38.2L35.7 37.7L36.2 37.1L36.8 36.6L37.3 36.2L37.9 35.7L38.5 35.4L39.1 35.0L39.7 34.8L40.4 34.5L41.0 34.4L41.7 34.3L42.4 34.2L43.0 34.3L43.6 34.3L44.3 34.5L44.9 34.7L45.4 35.0L46.0 35.4L46.5 35.8L47.0 36.3L47.4 36.8L47.8 37.4L48.1 38.0L48.4 38.6L48.7 39.3L48.8 40.0L49.0 40.7L49.1 41.5L49.1 42.2L49.1 43.0L49.0 43.7L48.9 45.8L48.7 47.8L48.6 49.9L48.6 51.9L48.6 54.0L48.6 56.0L48.7 58.0L48.7 60.0L48.8 62.1L48.7 64.1L48.6 66.1L48.3 68.1L48.0 70.1L47.5 72.1L46.9 74.1L46.3 76.1L45.6 78.1L44.8 80.0L44.0 82.0L43.2 84.0L42.4 85.9L41.6 87.9L40.8 89.8L40.0 91.8L39.2 93.7L38.5 95.7L37.7 97.6L36.9 99.6L36.1 101.5L35.2 103.5" stroke-dasharray="24 4.6 33 4.0 39 4.2 28 4.7 43 3.9 38 4.3 50 4.6 27 5.0"/><path d="M25.5 104.0L25.4 102.0L25.4 100.0L25.4 98.0L25.5 96.1L25.6 94.1L25.8 92.1L26.1 90.1L26.4 88.2L26.8 86.2L27.1 84.2L27.5 82.3L27.8 80.3L28.1 78.3L28.2 76.3L28.3 74.4L28.4 72.4L28.3 70.4L28.2 68.4L28.0 66.5L27.9 64.5L27.7 62.5L27.6 60.5L27.6 58.6L27.6 56.6L27.7 54.6L27.8 52.6L28.0 50.6L28.3 48.6L28.5 46.6L28.8 44.6L28.9 43.5L29.1 42.4L29.4 41.3L29.7 40.2L30.0 39.2L30.5 38.2L31.0 37.2L31.5 36.3L32.1 35.4L32.7 34.6L33.4 33.8L34.2 33.1L35.0 32.4L35.8 31.8L36.7 31.3L37.6 30.8L38.5 30.4L39.5 30.1L40.5 29.8L41.5 29.7L42.5 29.6L43.6 29.6L44.6 29.8L45.5 30.0L46.5 30.4L47.4 30.8L48.3 31.4L49.1 32.0L49.9 32.8L50.5 33.6L51.2 34.5L51.7 35.5L52.1 36.5L52.5 37.5L52.8 38.6L53.0 39.7L53.1 40.9L53.2 42.0L53.2 43.1L53.1 44.3L53.0 46.3L52.9 48.3L52.8 50.4L52.8 52.4L52.9 54.4L52.9 56.4L53.0 58.5L53.0 60.5L52.9 62.5L52.8 64.5L52.6 66.5L52.2 68.5L51.8 70.5L51.2 72.5L50.6 74.5L49.8 76.5L49.0 78.4L48.2 80.4L47.3 82.4L46.4 84.4L45.5 86.3L44.6 88.3L43.7 90.2L42.9 92.1L42.0 94.1L41.1 96.0L40.2 97.9L39.2 99.8L38.2 101.7L37.1 103.6" stroke-dasharray="32 4.7 22 4.3 18 4.5 46 4.4 50 4.0 43 4.4 39 4.2 49 4.9"/><path d="M21.1 104.4L21.1 102.5L21.1 100.5L21.1 98.5L21.3 96.5L21.4 94.5L21.7 92.5L22.0 90.5L22.3 88.6L22.7 86.6L23.1 84.6L23.4 82.6L23.7 80.6L23.9 78.6L24.0 76.6L24.1 74.6L24.1 72.6L24.0 70.6L23.8 68.6L23.7 66.6L23.5 64.6L23.4 62.6L23.3 60.5L23.3 58.5L23.4 56.5L23.5 54.5L23.7 52.5L24.0 50.4L24.2 48.4L24.5 46.4L24.7 44.3L24.8 42.8L25.1 41.3L25.4 39.9L25.7 38.5L26.1 37.1L26.6 35.8L27.2 34.5L27.9 33.4L28.6 32.3L29.4 31.2L30.3 30.3L31.2 29.4L32.3 28.6L33.4 27.8L34.6 27.2L35.8 26.6L37.0 26.0L38.3 25.6L39.7 25.3L41.0 25.1L42.4 25.0L43.8 25.0L45.2 25.2L46.5 25.5L47.8 26.0L49.1 26.7L50.4 27.5L51.5 28.4L52.6 29.4L53.6 30.6L54.5 31.8L55.2 33.1L55.9 34.4L56.4 35.8L56.8 37.2L57.0 38.7L57.2 40.1L57.3 41.6L57.3 43.1L57.2 44.6L57.1 46.6L57.1 48.6L57.1 50.6L57.1 52.6L57.1 54.6L57.2 56.6L57.2 58.6L57.2 60.6L57.1 62.6L56.9 64.6L56.6 66.6L56.1 68.6L55.6 70.6L54.9 72.6L54.2 74.6L53.4 76.6L52.5 78.6L51.5 80.6L50.6 82.6L49.6 84.6L48.6 86.6L47.7 88.5L46.7 90.5L45.7 92.4L44.7 94.4L43.7 96.3L42.7 98.2L41.5 100.1L40.3 101.9L39.0 103.8" stroke-dasharray="42 3.7 43 4.5 55 4.8 27 4.1 42 3.6 34 3.8 21 3.7 46 3.8"/><path d="M16.8 104.6L16.8 102.6L16.8 100.6L16.9 98.6L17.0 96.6L17.3 94.6L17.6 92.6L17.9 90.5L18.3 88.5L18.6 86.5L19.0 84.5L19.3 82.5L19.6 80.5L19.7 78.4L19.8 76.4L19.8 74.4L19.8 72.4L19.6 70.3L19.5 68.3L19.3 66.3L19.2 64.2L19.1 62.2L19.1 60.2L19.1 58.1L19.3 56.1L19.4 54.0L19.7 52.0L19.9 49.9L20.2 47.9L20.4 45.9L20.6 43.8L20.7 41.9L21.0 40.1L21.3 38.3L21.6 36.5L22.1 34.8L22.6 33.2L23.3 31.6L24.0 30.2L24.9 28.8L25.9 27.5L27.0 26.4L28.3 25.4L29.6 24.4L31.0 23.6L32.4 22.9L34.0 22.2L35.6 21.6L37.2 21.1L38.8 20.8L40.5 20.5L42.2 20.3L43.9 20.4L45.6 20.6L47.3 21.0L49.0 21.7L50.6 22.5L52.2 23.6L53.8 24.8L55.2 26.1L56.5 27.5L57.7 29.0L58.7 30.6L59.5 32.2L60.2 33.9L60.7 35.6L61.1 37.3L61.3 39.1L61.4 40.9L61.4 42.7L61.4 44.5L61.3 46.5L61.3 48.4L61.3 50.4L61.4 52.4L61.4 54.3L61.5 56.3L61.5 58.3L61.4 60.3L61.2 62.3L61.0 64.3L60.6 66.3L60.0 68.3L59.4 70.3L58.6 72.3L57.8 74.4L56.9 76.4L55.9 78.4L54.9 80.5L53.9 82.5L52.9 84.5L51.8 86.6L50.8 88.6L49.7 90.6L48.6 92.6L47.5 94.6L46.4 96.5L45.1 98.4L43.8 100.3L42.5 102.2L41.0 104.1" stroke-dasharray="31 4.8 19 4.2 37 4.8 48 4.8 27 4.2 30 4.8 53 3.8 23 3.9"/><path d="M12.4 104.3L12.5 102.3L12.5 100.3L12.7 98.3L12.9 96.2L13.1 94.2L13.5 92.2L13.8 90.2L14.2 88.1L14.6 86.1L14.9 84.1L15.2 82.0L15.4 80.0L15.5 78.0L15.6 75.9L15.5 73.9L15.4 71.9L15.3 69.8L15.2 67.8L15.0 65.8L14.9 63.7L14.9 61.7L14.9 59.7L15.0 57.6L15.1 55.6L15.4 53.6L15.6 51.5L15.9 49.5L16.1 47.5L16.3 45.5L16.4 43.4L16.6 41.2L16.8 39.0L17.0 36.8L17.4 34.7L17.9 32.6L18.5 30.6L19.3 28.7L20.2 27.0L21.3 25.3L22.6 23.8L24.0 22.4L25.5 21.2L27.1 20.1L28.9 19.2L30.7 18.4L32.5 17.7L34.4 17.1L36.4 16.6L38.3 16.2L40.3 15.9L42.3 15.7L44.3 15.8L46.3 16.0L48.2 16.6L50.2 17.4L52.1 18.4L54.0 19.7L55.9 21.2L57.6 22.8L59.3 24.5L60.8 26.2L62.1 28.0L63.2 29.8L64.0 31.7L64.7 33.7L65.1 35.6L65.4 37.7L65.5 39.8L65.5 41.9L65.5 44.0L65.5 46.0L65.5 47.9L65.6 49.9L65.7 51.9L65.7 53.8L65.8 55.8L65.7 57.8L65.6 59.8L65.4 61.8L65.0 63.8L64.5 65.8L63.9 67.8L63.1 69.8L62.3 71.9L61.4 73.9L60.4 76.0L59.4 78.0L58.3 80.1L57.2 82.2L56.1 84.2L55.0 86.3L53.9 88.4L52.7 90.5L51.5 92.5L50.3 94.6L49.0 96.6L47.6 98.6L46.1 100.5L44.6 102.4L42.9 104.3" stroke-dasharray="35 4.4 26 3.6 32 4.1 38 4.9 43 4.3 40 4.5 18 4.9 46 4.8"/><path d="M8.1 103.8L8.2 101.8L8.3 99.8L8.5 97.7L8.7 95.7L9.0 93.7L9.4 91.7L9.8 89.7L10.2 87.6L10.5 85.6L10.8 83.6L11.1 81.6L11.2 79.5L11.3 77.5L11.3 75.5L11.2 73.5L11.1 71.5L11.0 69.4L10.8 67.4L10.7 65.4L10.6 63.4L10.6 61.4L10.7 59.4L10.8 57.4L11.0 55.4L11.3 53.4L11.6 51.4L11.8 49.4L12.0 47.4L12.2 45.5L12.3 43.5L12.4 40.9L12.5 38.4L12.8 35.8L13.1 33.3L13.7 30.9L14.4 28.5L15.4 26.2L16.6 24.0L17.9 22.0L19.5 20.2L21.3 18.5L23.1 17.0L25.1 15.8L27.2 14.7L29.3 13.9L31.5 13.2L33.7 12.6L36.0 12.1L38.2 11.6L40.5 11.3L42.7 11.1L45.0 11.1L47.2 11.4L49.4 12.1L51.6 13.1L53.7 14.3L55.9 15.9L58.0 17.6L60.1 19.4L62.0 21.3L63.8 23.2L65.4 25.2L66.8 27.2L67.8 29.3L68.6 31.5L69.1 33.7L69.4 36.1L69.6 38.5L69.7 41.0L69.7 43.6L69.7 45.5L69.8 47.5L69.9 49.5L70.0 51.5L70.1 53.5L70.1 55.4L70.0 57.4L69.8 59.4L69.4 61.4L69.0 63.4L68.4 65.4L67.7 67.5L66.9 69.5L66.0 71.5L65.0 73.5L63.9 75.6L62.9 77.6L61.7 79.7L60.6 81.7L59.4 83.8L58.2 85.9L57.0 88.1L55.7 90.2L54.4 92.3L53.0 94.4L51.6 96.5L50.1 98.6L48.4 100.6L46.7 102.6L44.8 104.5" stroke-dasharray="31 4.2 20 4.5 18 3.7 24 3.8 29 3.7 16 3.8 20 4.1 17 4.8"/><path d="M3.8 103.4L3.9 101.4L4.1 99.4L4.3 97.4L4.6 95.4L5.0 93.4L5.3 91.4L5.7 89.4L6.1 87.4L6.4 85.4L6.7 83.4L6.9 81.4L7.0 79.4L7.0 77.4L7.0 75.4L6.9 73.4L6.8 71.5L6.6 69.5L6.5 67.5L6.4 65.5L6.4 63.5L6.4 61.6L6.6 59.6L6.7 57.6L7.0 55.6L7.2 53.7L7.5 51.7L7.7 49.8L7.9 47.8L8.1 45.9L8.1 43.9L8.1 41.0L8.2 38.1L8.4 35.2L8.8 32.3L9.5 29.5L10.4 26.8L11.7 24.1L13.1 21.5L14.9 19.1L16.8 16.8L18.9 14.8L21.1 13.0L23.4 11.4L25.8 10.2L28.3 9.2L30.8 8.5L33.3 7.9L35.9 7.4L38.4 7.0L41.0 6.7L43.5 6.5L46.0 6.5L48.5 6.9L50.9 7.6L53.2 8.8L55.6 10.3L57.9 12.0L60.2 14.0L62.5 16.0L64.7 18.0L66.8 20.0L68.7 22.2L70.3 24.4L71.6 26.8L72.5 29.3L73.1 31.9L73.5 34.7L73.7 37.5L73.8 40.4L73.9 43.4L74.0 45.4L74.1 47.4L74.2 49.4L74.3 51.4L74.4 53.5L74.3 55.5L74.2 57.5L73.9 59.5L73.5 61.5L73.0 63.5L72.3 65.5L71.5 67.4L70.6 69.4L69.7 71.4L68.6 73.4L67.5 75.4L66.3 77.4L65.2 79.4L63.9 81.5L62.7 83.5L61.4 85.6L60.1 87.7L58.8 89.8L57.3 92.0L55.8 94.1L54.2 96.3L52.5 98.4L50.7 100.5L48.8 102.6L46.8 104.6" stroke-dasharray="22 4.0 30 4.1 21 4.8 55 4.3 35 3.7 20 4.1 26 4.8 22 3.6"/><path d="M-0.4 103.5L-0.3 101.5L-0.1 99.5L0.2 97.5L0.5 95.5L0.9 93.5L1.3 91.6L1.7 89.6L2.0 87.6L2.3 85.6L2.5 83.7L2.7 81.7L2.8 79.7L2.7 77.7L2.7 75.8L2.5 73.8L2.4 71.8L2.3 69.9L2.2 67.9L2.1 65.9L2.2 64.0L2.3 62.0L2.4 60.1L2.6 58.1L2.9 56.2L3.2 54.2L3.4 52.2L3.7 50.3L3.8 48.3L3.9 46.4L3.9 44.4L3.8 41.1L3.8 37.8L4.1 34.6L4.6 31.4L5.4 28.2L6.6 25.1L8.2 22.1L10.0 19.2L12.1 16.4L14.3 13.8L16.7 11.4L19.1 9.2L21.7 7.3L24.4 5.8L27.1 4.6L29.9 3.8L32.8 3.2L35.7 2.7L38.6 2.4L41.5 2.1L44.4 1.9L47.2 1.9L49.9 2.3L52.6 3.2L55.2 4.5L57.6 6.2L60.1 8.2L62.5 10.3L65.0 12.4L67.4 14.5L69.8 16.7L71.9 19.1L73.9 21.6L75.4 24.3L76.5 27.2L77.2 30.3L77.6 33.6L77.8 36.9L78.0 40.3L78.2 43.7L78.3 45.7L78.4 47.8L78.6 49.8L78.6 51.8L78.7 53.9L78.6 55.9L78.4 57.9L78.0 59.9L77.5 61.9L76.9 63.8L76.2 65.8L75.3 67.8L74.4 69.7L73.3 71.7L72.2 73.6L71.1 75.6L69.8 77.5L68.6 79.5L67.3 81.4L66.0 83.4L64.7 85.4L63.3 87.4L61.8 89.5L60.2 91.6L58.6 93.8L56.9 96.0L55.0 98.2L53.0 100.4L50.9 102.5L48.7 104.6" stroke-dasharray="37 3.8 37 3.6 37 5.0 50 4.6 26 4.1 23 4.7 37 4.7 29 3.9"/><path d="M-4.7 103.9L-4.5 101.9L-4.2 99.9L-3.9 98.0L-3.6 96.0L-3.2 94.0L-2.8 92.0L-2.4 90.1L-2.1 88.1L-1.8 86.1L-1.6 84.2L-1.5 82.2L-1.5 80.2L-1.6 78.3L-1.7 76.3L-1.8 74.3L-1.9 72.3L-2.0 70.4L-2.1 68.4L-2.1 66.4L-2.0 64.5L-1.9 62.5L-1.7 60.5L-1.4 58.5L-1.1 56.5L-0.9 54.6L-0.6 52.6L-0.5 50.6L-0.3 48.6L-0.3 46.6L-0.4 44.6L-0.5 40.9L-0.5 37.2L-0.3 33.6L0.4 30.1L1.5 26.6L3.0 23.2L4.9 20.0L7.0 16.9L9.3 13.8L11.8 10.9L14.3 8.2L17.0 5.6L19.8 3.4L22.6 1.5L25.6 0.0L28.7 -1.0L31.9 -1.6L35.1 -2.0L38.4 -2.3L41.7 -2.6L45.0 -2.8L48.2 -2.7L51.4 -2.3L54.4 -1.3L57.2 0.2L59.9 2.2L62.5 4.3L65.0 6.5L67.6 8.7L70.1 11.0L72.7 13.4L75.1 16.0L77.3 18.9L79.1 22.0L80.4 25.5L81.2 29.1L81.6 32.8L81.9 36.6L82.2 40.4L82.4 44.2L82.6 46.2L82.8 48.3L82.9 50.3L83.0 52.3L82.9 54.4L82.8 56.4L82.5 58.4L82.1 60.4L81.6 62.4L80.9 64.3L80.0 66.3L79.1 68.3L78.1 70.2L77.0 72.2L75.8 74.1L74.6 76.0L73.4 77.9L72.1 79.8L70.7 81.7L69.4 83.6L67.9 85.5L66.4 87.4L64.8 89.4L63.2 91.4L61.4 93.5L59.5 95.7L57.5 97.9L55.3 100.1L53.0 102.4L50.6 104.5" stroke-dasharray="54 4.8 47 4.7 45 3.9 36 4.1 17 3.6 27 4.0 43 4.9 33 4.9"/><path d="M-8.9 104.4L-8.7 102.4L-8.4 100.4L-8.0 98.4L-7.6 96.5L-7.2 94.5L-6.8 92.5L-6.5 90.5L-6.2 88.5L-6.0 86.5L-5.8 84.5L-5.8 82.6L-5.8 80.6L-5.9 78.6L-6.0 76.6L-6.1 74.6L-6.3 72.6L-6.3 70.6L-6.4 68.6L-6.3 66.6L-6.2 64.6L-6.0 62.6L-5.8 60.6L-5.5 58.6L-5.2 56.5L-4.9 54.5L-4.7 52.5L-4.6 50.5L-4.5 48.4L-4.5 46.4L-4.6 44.4L-4.9 40.2L-4.9 36.2L-4.5 32.2L-3.6 28.3L-2.2 24.5L-0.4 20.9L1.7 17.5L4.0 14.2L6.5 11.0L9.0 7.9L11.7 5.0L14.5 2.2L17.4 -0.3L20.4 -2.6L23.7 -4.4L27.0 -5.7L30.5 -6.4L34.1 -6.8L37.8 -7.0L41.5 -7.2L45.2 -7.4L48.9 -7.4L52.5 -6.9L55.9 -5.8L59.2 -4.0L62.2 -1.9L65.1 0.4L67.7 2.7L70.4 5.0L73.0 7.4L75.7 10.0L78.3 13.0L80.8 16.4L82.8 20.1L84.3 24.0L85.2 28.1L85.7 32.2L86.0 36.3L86.4 40.5L86.7 44.6L86.9 46.6L87.1 48.6L87.2 50.6L87.3 52.6L87.2 54.6L87.0 56.6L86.7 58.6L86.2 60.6L85.5 62.6L84.8 64.6L83.9 66.6L82.9 68.6L81.8 70.6L80.7 72.5L79.5 74.5L78.2 76.4L76.9 78.3L75.6 80.2L74.2 82.1L72.7 83.9L71.2 85.8L69.6 87.6L67.9 89.5L66.1 91.4L64.1 93.4L62.1 95.5L59.9 97.6L57.6 99.8L55.1 102.1L52.5 104.4" stroke-dasharray="53 4.1 25 3.9 24 3.9 40 4.9 49 4.3 41 4.7 19 4.5 51 4.7"/></g></g></svg><h1 data-i="tDec"></h1></header><main>
+<label class="drop"  id="drop"><img id="prev" alt="" hidden><span data-i="drop"></span><input type="file" id="file" accept="image/*,.json" multiple></label>
+<label class="drop small"><span id="ctxt" data-i="certin"></span><input type="file" id="cert" accept=".json"></label>
+<div id="out" role="status"></div>
+<div id="unlock" hidden><label><span data-i="pw2"></span><input type="password" id="pw"></label><button id="open" data-i="open"></button></div>
+<div id="check"></div></main>
+<!-- Clé publique : insérée automatiquement par l’encodeur -->
+<script type="application/json" id="pubkey">{"alg":"ES256","crv":"P-256","ext":true,"key_ops":["verify"],"kty":"EC","x":"h27DVTu4-W760z1ur4U19s_pDiinQOatiGuULPsg9s0","y":"F1yzm0rRkBTX-x9YTGL0BZNeb30TZMFLzoxlVmrKMI0"}</script>
+<script>
+const N=512,SIZES=[64,128,256],TOTAL=8192,PAIRS=[[[1,2],[2,1]],[[0,3],[3,0]]];
+const enc=new TextEncoder,dec=new TextDecoder;
+const K=PAIRS.map(([a,b])=>{const f=([u,v])=>Array.from({length:64},(_,i)=>(u?.5:Math.SQRT1_2/2)*(v?1:1)*(v?.5:Math.SQRT1_2/2)/(u?1:1)*Math.cos((2*(i%8)+1)*u*Math.PI/16)*Math.cos((2*(i>>3)+1)*v*Math.PI/16));const A=f(a),B=f(b);const k=A.map((x,i)=>x-B[i]);const n=Math.hypot(...k)/Math.SQRT2;return k.map(x=>x/n)});
+function rng(s){return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rng(0x46494c49),PERM=[...Array(TOTAL).keys()];
+for(let i=TOTAL-1;i>0;i--){const j=R()*(i+1)|0;[PERM[i],PERM[j]]=[PERM[j],PERM[i]]}
+const MASK=Array.from({length:TOTAL},()=>R()<.5?1:0);
+const spot=k=>{const p=PERM[k],b=p>>1;return[K[p&1],(b>>6)*8*N+(b&63)*8]};
+function proj(Y,[k,o]){let d=0;for(let i=0;i<64;i++)d+=Y[o+(i>>3)*N+(i&7)]*k[i];return d}
+function area(s,w,h,W,H){
+ const weights=(n,M)=>Array.from({length:M},(_,x)=>{const a=x*n/M,b=(x+1)*n/M,l=[];for(let i=Math.floor(a);i<b&&i<n;i++)l.push([i,(Math.min(i+1,b)-Math.max(i,a))/(b-a)]);return l});
+ const wx=weights(w,W),wy=weights(h,H),t=new Float32Array(W*h),o=new Float32Array(W*H);
+ for(let y=0;y<h;y++)for(let x=0;x<W;x++){let v=0;for(const[i,c]of wx[x])v+=s[y*w+i]*c;t[y*W+x]=v}
+ for(let y=0;y<H;y++)for(const[i,c]of wy[y])for(let x=0;x<W;x++)o[y*W+x]+=t[i*W+x]*c;
+ return o}
+function lum({data:d,width:w,height:h}){const Y=new Float32Array(w*h);for(let i=0;i<Y.length;i++)Y[i]=.299*d[4*i]+.587*d[4*i+1]+.114*d[4*i+2];return Y}
+const canon=im=>area(lum(im),im.width,im.height,N,N);
+function crc(a){let c=~0;for(const x of a){c^=x;for(let i=0;i<8;i++)c=c>>>1^(0xEDB88320&-(c&1))}return~c>>>0}
+function readCanon(C){let hit=0,tot=0;const vals=[];
+ for(let k=0;k<TOTAL;k++){const v=proj(C,spot(k))*(MASK[k]?-1:1);if(k%8)vals.push(Math.max(-30,Math.min(30,v)));else if(Math.abs(v)>.5){tot++;if(v>0)hit++}}
+ const z=tot?(hit-tot/2)/Math.sqrt(tot/4):0;
+ for(const size of SIZES){const soft=new Float32Array(size*8);vals.forEach((v,j)=>soft[j%(size*8)]+=v);
+  const f=new Uint8Array(size);soft.forEach((v,i)=>{if(v<0)f[i>>3]|=128>>i%8});
+  const L=f[3];if(f[0]==70&&f[1]==71&&L+8<=size&&new DataView(f.buffer).getUint32(4+L)==crc(f.subarray(0,4+L)))return{ok:true,flags:f[2],body:f.slice(4,4+L),z}}
+ return{ok:false,z}}
+function lsbGet({data:d}){for(const size of SIZES){const n=size*8,v=new Int32Array(n);for(let i=0,k=0;i<d.length;i++){if(i%4==3)continue;v[k++%n]+=d[i]&1?1:-1}
+  const f=new Uint8Array(size);v.forEach((x,i)=>{if(x>0)f[i>>3]|=128>>i%8});const L=f[3];
+  if(f[0]==70&&f[1]==71&&L+8<=size&&new DataView(f.buffer).getUint32(4+L)==crc(f.subarray(0,4+L)))return{ok:true,flags:f[2],body:f.slice(4,4+L)}}}
+const extract=im=>lsbGet(im)||extractDct(im);
+function extractDct(im){const C=canon(im);let best=0;
+ for(let o=0;o<8;o++){const T=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){let a=o&1?N-1-x:x,b=o&2?N-1-y:y;if(o&4)[a,b]=[b,a];T[y*N+x]=C[b*N+a]}
+  const r=readCanon(T);if(r.ok)return{...r,C:T};best=Math.max(best,r.z)}
+ return{ok:false,z:best}}
+async function load(file){if(file.size>MAXBYTES)throw Error("big");const b=await createImageBitmap(file);if(b.width*b.height>MAXPIXELS){b.close();throw Error("big")}const c=document.createElement("canvas");c.width=b.width;c.height=b.height;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0);return x.getImageData(0,0,c.width,c.height)}
+const hex=a=>[...new Uint8Array(a)].map(x=>x.toString(16).padStart(2,"0")).join("");
+const sha=async a=>hex(await crypto.subtle.digest("SHA-256",a));
+const certId=async c=>(await sha(enc.encode(JSON.stringify([c.uuid,c.name,c.link,c.date,c.mode,c.nonce])))).slice(0,24);
+const unhex=s=>Uint8Array.from(s.match(/../g)||[],x=>parseInt(x,16));
+function unpack(b){const u=hex(b.slice(0,16));return{uuid:u.replace(/(.{8})(.{4})(.{4})(.{4})(.*)/,"$1-$2-$3-$4-$5"),certId:hex(b.slice(16,28)),date:new Uint32Array(b.slice(28,32).buffer)[0],name:dec.decode(b.slice(33,33+b[32])),link:dec.decode(b.slice(33+b[32]))}}
+async function key(pw,salt,iterations=600000){const m=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["decrypt"])}
+async function unseal(b,pw){let err;for(const n of[600000,250000])try{return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(16,28)},await key(pw,b.slice(0,16),n),b.slice(28)))}catch(e){err=e}throw err}
+const certMsg=c=>enc.encode(JSON.stringify(["filigrane-cert",2,c.uuid,c.name??null,c.link??null,c.date,c.mode,c.nonce,c.imageSHA256]));
+const privMsg=(flags,d)=>Uint8Array.from([...enc.encode("filigrane-private-v2"),flags,...d]);
+const MAXBYTES=5e7,MAXPIXELS=4e7;
+const phash=C=>{const s=area(C,N,N,32,32),v=[];for(let u=0;u<8;u++)for(let w=0;w<8;w++){let c=0;for(let y=0;y<32;y++)for(let x=0;x<32;x++)c+=s[y*32+x]*Math.cos((2*x+1)*w*Math.PI/64)*Math.cos((2*y+1)*u*Math.PI/64);v.push(c)}
+ const m=[...v].sort((a,b)=>a-b)[32],h=new Uint8Array(8);v.forEach((x,i)=>{if(x>m)h[i>>3]|=128>>i%8});return h};
+const dist=(a,b)=>a.reduce((n,x,i)=>n+(x^b[i]).toString(2).split("1").length-1,0);
+const EC={name:"ECDSA",namedCurve:"P-256"},SIG={name:"ECDSA",hash:"SHA-256"};
+const $=id=>document.getElementById(id);
+const wait=()=>new Promise(r=>setTimeout(r,30));
+const D={
+privinfo:["Le nom et le lien sont privés. Mot de passe facultatif pour les lire.","이름과 링크는 비공개입니다. 읽으려면 비밀번호를 입력하세요 (선택).","Name and link are private. Password optional, to read them."],
+cmark:["Certificat authentique","정품 인증서","Authentic certificate"],cmark_:["Il correspond au filigrane de cette image.","이 이미지의 워터마크와 일치합니다.","It matches this image’s watermark."],
+cforged:["Certificat falsifié","위조된 인증서","Forged certificate"],cforged_:["Sa signature n’est pas celle du propriétaire.","소유자의 서명이 아닙니다.","Its signature is not the owner’s."],
+cold:["Certificat non signé","서명 없는 인증서","Unsigned certificate"],cold_:["Ancien format ou signature retirée : il ne prouve rien.","이전 형식이거나 서명이 제거되어 아무것도 증명하지 않습니다.","Old format or signature removed: it proves nothing."],
+cnokey:["Vérification impossible","확인할 수 없음","Cannot verify"],cnokey_:["Ce décodeur n’a pas de clé publique.","이 디코더에 공개 키가 없습니다.","This decoder has no public key."],
+big:["Image trop volumineuse (50 Mo ou 40 mégapixels maximum).","이미지가 너무 큽니다 (최대 50MB, 4천만 화소).","Image too large (50 MB or 40 megapixels maximum)."],
+meth:["Mode d’insertion","삽입 방식","Embedding mode"],
+m0:["Invisible à l’œil nu","육안으로 안 보임","Invisible to the eye"],d0:["Aucune trace visible. Perdu si l’image est recompressée, redimensionnée ou recadrée.","눈에 띄는 흔적 없음. 재압축, 크기 변경, 자르기를 하면 사라집니다.","No visible trace. Lost if the image is re-compressed, resized or cropped."],
+m1:["Discret","은은함","Subtle"],d1:["Traces très faibles, résistance limitée.","흔적이 매우 약하고 내구성은 제한적입니다.","Very faint traces, limited resistance."],
+m2:["Équilibré","균형","Balanced"],d2:["Bon compromis entre discrétion et résistance.","은밀함과 내구성의 균형.","Good trade-off between discretion and resistance."],
+m3:["Robuste","강력","Robust"],d3:["Résiste mieux, peut se voir sur les aplats.","내구성이 높지만 단색 영역에서 보일 수 있습니다.","Resists better, may show on flat areas."],
+showpw:["Mot de passe (12 caractères minimum)", "비밀번호 (12자 이상)", "Password (at least 12 characters)"],
+lsbnote:["Mode invisible : conservez ce fichier PNG tel quel. Une capture d’écran, un JPEG ou un redimensionnement efface le filigrane.","비가시 모드: 이 PNG 파일을 그대로 보관하세요. 화면 캡처, JPEG 변환, 크기 변경 시 워터마크가 사라집니다.","Invisible mode: keep this PNG as is. A screenshot, JPEG conversion or resize erases the watermark."],
+rsig:["Signature vérifiée", "서명 확인됨", "Signature verified"],rsig_:["Marquage signé avec la clé du propriétaire, sur une image d’apparence similaire. Des retouches locales peuvent passer inaperçues : seul le certificat prouve que le fichier est intact.","소유자의 키로 서명된 마킹이며 이미지의 전체 모습이 일치합니다. 부분 수정은 감지되지 않을 수 있습니다. 파일이 원본 그대로인지는 인증서로만 증명됩니다.","Mark signed with the owner’s key, on a similar-looking image. Local edits may go unnoticed: only the certificate proves the file is intact."],rbad:["Signature invalide", "잘못된 서명", "Invalid signature"],rbad_:["Ce marquage n’a pas été créé avec la clé du propriétaire.", "소유자의 키로 만든 마킹이 아닙니다.", "This mark was not made with the owner’s key."],rcopy:["Image différente", "다른 이미지", "Different image"],rcopy_:["La signature est authentique, mais elle a été créée pour une autre image, ou l’image a été fortement retouchée.", "서명은 진짜지만 다른 이미지용이거나 이미지가 크게 수정되었습니다.", "The signature is genuine but was made for another image, or this one was heavily edited."],runs:["Non authentifié", "인증되지 않음", "Not authenticated"],runs_:["Filigrane sans signature, ou décodeur sans clé publique.", "서명이 없거나 디코더에 공개 키가 없습니다.", "Unsigned watermark, or no public key in this decoder."],cuns:["Certificat concordant, sans preuve d’origine", "일치하지만 출처 미확인", "Matching certificate, origin unproven"],tEnc:["Marquer une image","이미지에 워터마크 넣기","Watermark an image"],tDec:["Vérifier une image","이미지 확인하기","Check an image"],
+drop:["Déposez une image ou cliquez","이미지를 끌어다 놓거나 클릭하세요","Drop an image or click"],
+name:["Nom","이름","Name"],link:["Lien","링크","Link"],newid:["Nouvel UUID","새 UUID 생성","New UUID"],mode:["Accès","접근 권한","Access"],
+pub:["Public : lisible par tous","공개: 누구나 읽을 수 있음","Public: readable by anyone"],priv:["Privé : chiffré par mot de passe","비공개: 비밀번호로 암호화","Private: password encrypted"],
+pw:["Mot de passe (8 caractères minimum)","비밀번호 (8자 이상)","Password (at least 8 characters)"],pw2:["Mot de passe","비밀번호","Password"],
+res:["Résistance","내구성","Resistance"],low:["Discrète (quasi invisible, fragile)","약함 (거의 안 보이지만 손상되기 쉬움)","Subtle (nearly invisible, fragile)"],mid:["Équilibrée","균형","Balanced"],high:["Forte (peut se voir sur les aplats)","강함 (단색 영역에서 보일 수 있음)","Strong (may show on flat areas)"],
+go:["Marquer l’image","워터마크 넣기","Add watermark"],
+noimg:["Choisissez d’abord une image.","먼저 이미지를 선택하세요.","Choose an image first."],shortpw:["Le mot de passe doit contenir au moins 12 caractères.", "비밀번호는 12자 이상이어야 합니다.", "The password needs at least 12 characters."],
+baduuid:["UUID invalide.","잘못된 UUID입니다.","Invalid UUID."],long:["Texte trop long : raccourcissez le nom ou le lien.","텍스트가 너무 깁니다. 이름이나 링크를 줄이세요.","Text too long: shorten the name or link."],
+small:["Image trop petite (256 px minimum).","이미지가 너무 작습니다 (최소 256px).","Image too small (256 px minimum)."],weak:["Le filigrane ne se relit pas sur cette image. Essayez une résistance plus forte.","이 이미지에서는 워터마크를 읽을 수 없습니다. 내구성을 높여 보세요.","The watermark can’t be read back. Try a stronger resistance."],
+fail:["Impossible de traiter ce fichier image.","이 이미지 파일을 처리할 수 없습니다.","This image file can’t be processed."],
+work:["Traitement en cours…","처리 중…","Working…"],done:["Image marquée.","워터마크를 넣었습니다.","Image watermarked."],
+fid:["Fidélité (au-delà de 40 dB, différence difficile à voir) :","화질 (40dB 이상이면 차이를 알아보기 어려움):","Fidelity (above 40 dB, hard to see):"],
+dlimg:["Télécharger l’image","이미지 다운로드","Download image"],dlcert:["Télécharger le certificat","인증서 다운로드","Download certificate"],
+test:["Test de résistance","내구성 테스트","Resistance test"],a0:["Redimensionnement 50 %","크기 50% 축소","Resize to 50%"],a1:["JPEG qualité 75","JPEG 품질 75","JPEG quality 75"],a2:["JPEG qualité 50","JPEG 품질 50","JPEG quality 50"],a3:["Luminosité +20 %","밝기 +20%","Brightness +20%"],a4:["Contraste +30 %","대비 +30%","Contrast +30%"],
+ok:["Lisible","읽힘","Readable"],ko:["Perdu","손실","Lost"],
+certin:["Ajouter le certificat d’authenticité (facultatif)","정품 인증서 추가 (선택)","Add certificate of authenticity (optional)"],open:["Déchiffrer","복호화","Decrypt"],
+rpub:["Filigrane trouvé","워터마크 확인됨","Watermark found"],rpub_:["Filigrane public.","공개 워터마크입니다.","Public watermark."],rpriv:["Filigrane privé","비공개 워터마크","Private watermark"],rpriv_:["Saisissez le mot de passe pour lire les informations.","정보를 보려면 비밀번호를 입력하세요.","Enter the password to read the details."],
+rdmg:["Filigrane illisible","워터마크를 읽을 수 없음","Unreadable watermark"],rdmg_:["Des traces indiquent qu’un filigrane a été abîmé par des modifications.","수정으로 손상된 워터마크의 흔적이 있습니다.","Traces suggest a watermark was damaged by edits."],
+rnone:["Aucun filigrane","워터마크 없음","No watermark"],rnone_:["Rien n’a été détecté dans cette image.","이 이미지에서 감지된 것이 없습니다.","Nothing was detected in this image."],rdec:["Filigrane déchiffré","복호화 완료","Watermark decrypted"],
+badpw:["Mot de passe incorrect.","비밀번호가 틀렸습니다.","Wrong password."],none:["non renseigné","입력되지 않음","not provided"],date:["Marquée le","마킹 일시","Marked on"],
+cok:["Certificat valide","유효한 인증서","Valid certificate"],cok_:["Il correspond à cette image.","이 이미지와 일치합니다.","It matches this image."],same:["Fichier identique à l’original marqué.","마킹된 원본 파일과 동일합니다.","Identical to the original marked file."],changed:["Le fichier a cependant été modifié ou réenregistré.","다만 파일이 수정되었거나 다시 저장되었습니다.","The file has since been edited or re-saved."],
+cno:["Certificat non concordant","인증서 불일치","Certificate mismatch"],cno_:["Il ne correspond pas au filigrane de l’image.","이미지의 워터마크와 일치하지 않습니다.","It does not match the image’s watermark."],cpw:["Mot de passe requis","비밀번호 필요","Password required"],cpw_:["Saisissez-le pour vérifier le certificat.","인증서를 확인하려면 입력하세요.","Enter it to check the certificate."],
+chash:["Filigrane illisible","워터마크를 읽을 수 없음","Unreadable watermark"],chash_:["Le fichier correspond toutefois à l’empreinte du certificat.","다만 파일은 인증서의 해시와 일치합니다.","The file does match the certificate hash."],cunk:["Non confirmé","확인 불가","Not confirmed"],cunk_:["Aucun filigrane lisible et le fichier est différent.","읽을 수 있는 워터마크가 없고 파일도 다릅니다.","No readable watermark, and the file differs."],cbad:["Certificat illisible.","인증서를 읽을 수 없습니다.","Unreadable certificate."]};
+let lang=Math.max(0,["fr","ko","en"].indexOf(navigator.language.slice(0,2)));if(!/^(fr|ko)/.test(navigator.language))lang=2;
+try{const s=localStorage.getItem("lang");if(["0","1","2"].includes(s))lang=+s}catch{}
+function apply(){document.documentElement.lang=["fr","ko","en"][lang];
+ document.querySelectorAll("[data-i]").forEach(e=>e.textContent=D[e.dataset.i][lang]);
+ document.querySelectorAll("[data-date]").forEach(e=>e.textContent=new Date(+e.dataset.date).toLocaleString(["fr-FR","ko-KR","en-GB"][lang]));
+ document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.l===lang))}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{lang=+b.dataset.l;try{localStorage.setItem("lang",lang)}catch{}apply()});
+function say(e,k){e.dataset.i=k;e.textContent=D[k][lang];return e}
+function add(box,tag,k){const e=document.createElement(tag);box.append(e);return k?say(e,k):e}
+function clear(e){delete e.dataset.i;e.textContent=""}
+apply();
+let PUBKEY=null;try{PUBKEY=JSON.parse($("pubkey").textContent)}catch{}
+const verifySig=async(sig,data)=>{if(!PUBKEY)return false;try{const k=await crypto.subtle.importKey("jwk",PUBKEY,EC,false,["verify"]);return await crypto.subtle.verify(SIG,k,sig,data)}catch{return false}};
+const clean=s=>s.replace(/[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,"");
+function webURL(s){try{if(!/^https?:\/\//i.test(s))return null;const u=new URL(s);return u.username||u.password?null:u.href}catch{return null}}
+let found,info,fileHash,ph,run=0;
+async function reveal(flags,b,me,opened){const o=$("out"),hidden=(flags&4)&&!opened;let st="runs",P=null;
+ if(flags&2&&b.length>=105){const signed=b.slice(0,-64),h=b.slice(0,8);P=opened||b.slice(8,-64);
+  const forged=!(flags&4)&&!opened&&dec.decode(signed.slice(0,20))=="filigrane-private-v2";
+  if(PUBKEY)st=forged||!await verifySig(b.slice(-64),flags&4?privMsg(flags,signed):signed)?"rbad":dist(h,ph)>10?"rcopy":"rsig";}
+ if(me!=run)return;o.textContent="";msg(o,st);const genuine=st=="rsig"||st=="rcopy";
+ // Les informations ne sont affichées que si la signature est authentique
+ if(genuine&&hidden){add(o,"p","privinfo");$("unlock").hidden=false}
+ else if(genuine&&P&&33+P[32]<=P.length)show({...unpack(P),auth:st=="rsig"})}
+function msg(box,k){add(box,"p",k);if(D[k+"_"])add(box,"p",k+"_")}
+function field(k,v){const t=$("out").querySelector("table")||add(add($("out"),"table"),"tbody").parentNode,r=add(t.tBodies[0],"tr"),h=add(r,"th");if(k=="UUID")h.textContent=k;else say(h,k);const c=add(r,"td");if(v)c.textContent=v;else say(c,"none");return c}
+function show(i){info=i;field("name",clean(i.name));const url=i.auth&&webURL(i.link),s=field("link",clean(i.link));
+ if(url){s.textContent="";const a=add(s,"a");a.href=a.textContent=url;a.rel="noopener noreferrer";a.target="_blank"}
+ field("UUID",i.uuid);const t=field("date","-");t.dataset.date=i.date*1000;apply()}
+let check=0;
+let certFile;
+async function verify(){const me=++check,an=run,box=$("check"),f=certFile;box.textContent="";if(!f)return;clear($("ctxt"));$("ctxt").textContent=f.name;if(!fileHash)return;
+ const stale=()=>me!=check||an!=run,say1=k=>{box.textContent="";msg(box,k)};
+ try{if(f.size>1e5)throw 0;const c=JSON.parse(await f.text());if(stale())return;
+  if(!PUBKEY)return say1("cnokey");
+  if(typeof c.sig!="string")return say1("cold");
+  const signed=/^[0-9a-f]{128}$/.test(c.sig)&&await verifySig(unhex(c.sig),certMsg(c));if(stale())return;
+  if(!signed)return say1("cforged");
+  if(c.imageSHA256===fileHash){say1("cok");add(box,"p","same");return}
+  if(!info)return say1(found.ok&&found.flags&1?"cpw":found.ok?"cno":"cunk");
+  const id=await certId({...c,name:c.name??info.name,link:c.link??info.link});if(stale())return;
+  if(id!==info.certId)return say1("cno");
+  say1(info.auth?"cmark":"cuns");add(box,"p","changed")
+ }catch{if(!stale())say1("cbad")}}
+async function analyse(file){if(!file)return;const me=++run,o=$("out");URL.revokeObjectURL($("prev").src);found=info=fileHash=null;$("unlock").hidden=true;$("check").textContent="";$("pw").value="";o.textContent="";add(o,"p","work");
+ $("prev").src=URL.createObjectURL(file);$("prev").hidden=false;await wait();
+ try{if(file.size>MAXBYTES)throw Error("big");const im=await load(file),r=extract(im),h=await sha(await file.arrayBuffer());if(me!=run)return;found=r;fileHash=h;if(r.ok)ph=phash(r.C||canon(im));o.textContent="";
+  if(r.ok&&(!(r.flags&1)||r.flags&4))await reveal(r.flags,r.body,me);
+  else if(r.ok){msg(o,"rpriv");$("unlock").hidden=false}
+  else msg(o,r.z>4?"rdmg":"rnone");
+  if(me==run)verify()}catch(e){if(me!=run)return;o.textContent="";add(o,"p",e.message=="big"?"big":"fail")}}
+function take(files){let img,cert;for(const f of files)if(/\.json$/i.test(f.name)||f.type=="application/json")cert=f;else img=f;
+ if(cert)certFile=cert;if(img)analyse(img);else if(cert)verify()}
+for(const id of["file","cert"])$(id).onchange=e=>{take(e.target.files);e.target.value=""};
+addEventListener("dragover",e=>e.preventDefault());addEventListener("drop",e=>{e.preventDefault();take(e.dataTransfer.files)});
+addEventListener("paste",e=>take(e.clipboardData.files));
+$("open").onclick=async()=>{const me=run,f=found,btn=$("open");if(!f?.ok)return;btn.disabled=true;
+ try{const b=await unseal(f.flags&4?f.body.slice(8,-64):f.body,$("pw").value);if(me!=run)return;$("pw").value="";$("unlock").hidden=true;await reveal(f.flags,f.flags&4?f.body:b,me,f.flags&4?b:undefined);if(me==run)verify()}
+ catch{if(me==run)$("out").querySelector("[data-i=badpw]")||add($("out"),"p","badpw")}finally{btn.disabled=false}};
+$("pw").onkeydown=e=>{if(e.key==="Enter")$("open").click()};
+</script><script>
+{const R=document.documentElement,B=[...document.querySelectorAll("[data-t]")],
+L={fr:["Clair","Sombre","Système","Thème"],ko:["라이트","다크","시스템","테마"],en:["Light","Dark","System","Theme"]};
+const show=()=>{const l=L[R.lang]||L.fr;B.forEach((b,i)=>{b.textContent=l[i];b.setAttribute("aria-pressed",b.dataset.t===(R.dataset.theme||"system"))});B[0].parentNode.setAttribute("aria-label",l[3])};
+const set=t=>{if(t==="light"||t==="dark")R.dataset.theme=t;else delete R.dataset.theme;show()};
+B.forEach(b=>b.onclick=()=>{set(b.dataset.t);try{localStorage.setItem("theme",b.dataset.t)}catch{}});
+addEventListener("storage",e=>{if(e.key==="theme")set(e.newValue)});
+new MutationObserver(show).observe(R,{attributeFilter:["lang"]});show()}
+</script></html>
